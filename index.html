@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leather BD — চামড়া গাইড</title>
+<meta name="description" content="Offline bilingual guide to leather in Bangladesh: Hazaribagh to Savar history, grades and tannages, area/thickness/cost planner, care, log and quiz.">
+<link rel="stylesheet" href="css/styles.css"></head>
+<body>
+<header><div><h1 id="appTitle">Leather BD</h1><p id="appSub"></p></div>
+<button id="langBtn" type="button">বাংলা</button></header>
+<nav id="tabs" role="tablist"></nav>
+<main>
+<section id="tab-guide" class="tab"><div id="facts" class="grid"></div></section>
+<section id="tab-grades" class="tab" hidden>
+ <div class="controls"><input id="gradeSearch" type="search"><select id="gradeCat">
+ <option value="all">All</option><option value="grade">Grade</option>
+ <option value="tannage">Tannage</option></select></div>
+ <p id="gradeEmpty" hidden></p><div id="grades" class="grid"></div></section>
+<section id="tab-plan" class="tab" hidden>
+ <form novalidate id="areaForm" class="card"><h2 data-i="areaT"></h2>
+  <label><span data-i="pieces"></span><input id="pieces" type="number" min="1" step="1" value="10"></label>
+  <label><span data-i="lengthCm"></span><input id="lengthCm" type="number" min="0.1" step="0.1" value="30"></label>
+  <label><span data-i="widthCm"></span><input id="widthCm" type="number" min="0.1" step="0.1" value="20"></label>
+  <label><span data-i="waste"></span><input id="waste" type="number" min="0" max="90" step="1" value="20"></label>
+  <label><span data-i="hideSqft"></span><input id="hideSqft" type="number" min="0.1" step="0.1" value="20"></label>
+  <button type="submit" data-i="calc"></button><p class="err" id="areaErr"></p><div id="areaOut"></div></form>
+ <form novalidate id="thickForm" class="card"><h2 data-i="thickT"></h2>
+  <label><span data-i="thickVal"></span><input id="thickVal" type="number" min="0.1" step="0.1" value="8"></label>
+  <label><span data-i="unit"></span><select id="thickUnit">
+   <option value="oz">oz (1 oz = 1/64 inch)</option><option value="mm">mm</option></select></label>
+  <button type="submit" data-i="calc"></button><p class="err" id="thickErr"></p><div id="thickOut"></div></form>
+ <form novalidate id="costForm" class="card"><h2 data-i="costT"></h2>
+  <label><span data-i="sqft"></span><input id="costSqft" type="number" min="0.01" step="0.01" value="7"></label>
+  <label><span data-i="price"></span><input id="price" type="number" min="0" step="1" value="300"></label>
+  <label><span data-i="pieces"></span><input id="costPieces" type="number" min="1" step="1" value="10"></label>
+  <button type="submit" data-i="calc"></button><p class="err" id="costErr"></p><div id="costOut"></div></form>
+</section>
+<section id="tab-care" class="tab" hidden><div id="care" class="grid"></div></section>
+<section id="tab-log" class="tab" hidden>
+ <form novalidate id="logForm" class="card"><h2 data-i="logT"></h2>
+  <label><span data-i="date"></span><input id="logDate" type="date"></label>
+  <label><span data-i="kind"></span><select id="logKind">
+   <option value="buy">Buy</option><option value="use">Use</option>
+   <option value="sell">Sell</option><option value="care">Care</option></select></label>
+  <label><span data-i="sqft"></span><input id="logSqft" type="number" min="0.01" step="0.01"></label>
+  <label><span data-i="note"></span><input id="logNote" type="text" maxlength="120"></label>
+  <button type="submit" data-i="add"></button><p class="err" id="logErr"></p></form>
+ <div id="logList"></div>
+ <div class="card"><button id="exportBtn" type="button" data-i="export"></button>
+ <textarea id="importText" rows="4"></textarea>
+ <button id="importBtn" type="button" data-i="import"></button>
+ <button id="eraseBtn" type="button" data-i="erase"></button><p class="err" id="ioErr"></p></div>
+</section>
+<section id="tab-quiz" class="tab" hidden><div id="quiz"></div>
+<button id="quizBtn" type="button" data-i="check"></button><p id="quizOut"></p></section>
+</main>
+<footer id="foot"></footer>
+<script src="js/core.js"></script><script src="js/app.js"></script>
+</body></html>
